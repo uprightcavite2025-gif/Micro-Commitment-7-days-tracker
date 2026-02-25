@@ -1,0 +1,431 @@
+<!-- COPY-PASTE THIS WHOLE FILE INTO ANEwSPRING HTML CONTENT -->
+<div class="mc-wrap" role="region" aria-label="Predictability Micro-Commitment">
+  <div class="mc-card">
+
+    <div class="mc-head">
+      <div class="mc-tag">Micro-Commitment</div>
+      <h2 class="mc-title">Increase Predictability for 7 Days</h2>
+      <p class="mc-sub">Choose ONE behavior and repeat it consistently for 7 days.</p>
+      <p class="mc-note">
+        Complete this sentence:<br>
+        <strong>“For the next 7 days, I will increase predictability by…”</strong><br><br>
+        Habit research shows automatic behavior forms through repetition over time (Lally et al., 2009).<br>
+        <strong>This week is about repetition — not perfection.</strong>
+      </p>
+    </div>
+
+    <div class="mc-body">
+
+      <!-- 1) Behavior Selection -->
+      <fieldset class="mc-fieldset">
+        <legend class="mc-legend">1) Pick ONE behavior</legend>
+
+        <label class="mc-opt">
+          <input type="radio" name="mc" value="announcing changes early with a short heads-up before plans shift">
+          <span>Announce changes early (short heads-up before plans shift)</span>
+        </label>
+
+        <label class="mc-opt">
+          <input type="radio" name="mc" value="confirming handovers using a simple checklist (changed, pending, next)">
+          <span>Confirm handovers with a simple checklist (changed / pending / next)</span>
+        </label>
+
+        <label class="mc-opt">
+          <input type="radio" name="mc" value="setting a clear response time for messages (example: “I’ll reply within 2 hours”)">
+          <span>Set a clear response time for messages (“I’ll reply within 2 hours”)</span>
+        </label>
+
+        <label class="mc-opt">
+          <input type="radio" name="mc" value="closing instructions with clear output, owner, and deadline">
+          <span>Close instructions with output + owner + deadline</span>
+        </label>
+
+        <label class="mc-opt">
+          <input type="radio" name="mc" value="doing one short daily alignment update (priority, risk, next step)">
+          <span>Do one short daily alignment update (priority / risk / next step)</span>
+        </label>
+
+        <label class="mc-opt">
+          <input type="radio" name="mc" value="keeping a predictable daily check-in time (same time each day)">
+          <span>Keep a predictable daily check-in time</span>
+        </label>
+
+        <label class="mc-opt">
+          <input type="radio" name="mc" value="flagging delays early with a clear ETA (stuck, support needed, new timing)">
+          <span>Flag delays early with clear ETA (stuck / support / new timing)</span>
+        </label>
+
+        <label class="mc-opt">
+          <input type="radio" name="mc" value="__custom__">
+          <span>Other (type your own)</span>
+        </label>
+
+        <input
+          id="mcCustom"
+          class="mc-custom"
+          type="text"
+          placeholder="Type your own predictability behavior…"
+          maxlength="160"
+          disabled
+        />
+      </fieldset>
+
+      <!-- 2) Sentence Builder + Export -->
+      <div class="mc-build">
+        <div class="mc-build-title">2) Your Commitment</div>
+
+        <div class="mc-sentence" aria-live="polite">
+          “For the next 7 days, I will increase predictability by
+          <span id="mcFill">...</span>.”
+        </div>
+
+        <div class="mc-actions">
+          <button id="mcCopy" class="mc-btn mc-primary" type="button" disabled>Copy Statement</button>
+          <button id="mcPng" class="mc-btn" type="button" disabled>Download Tracker (PNG)</button>
+          <button id="mcReset" class="mc-btn" type="button">Reset</button>
+        </div>
+
+        <div id="mcToast" class="mc-toast" hidden></div>
+
+        <div class="mc-small">
+          If your device blocks downloads: a preview will appear below. Long-press the image to Save/Share/Print.
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div class="mc-preview" id="mcPreview" hidden>
+        <div class="mc-build-title">Tracker Preview</div>
+        <img id="mcPreviewImg" alt="7-day tracker preview" />
+      </div>
+
+      <!-- Hidden canvas -->
+      <canvas id="mcCanvas" width="1240" height="1754" aria-hidden="true" style="display:none;"></canvas>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  .mc-wrap{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:980px;margin:0 auto;padding:14px;color:#0f172a;}
+  .mc-card{border:1px solid rgba(15,23,42,.12);border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(2,6,23,.10);background:#fff;}
+  .mc-head{padding:18px;background:linear-gradient(120deg,rgba(33,20,153,.10),rgba(63,194,194,.10));border-bottom:1px solid rgba(15,23,42,.12);}
+  .mc-tag{font-size:12px;font-weight:900;color:#211499;letter-spacing:.04em;}
+  .mc-title{margin:8px 0 6px;color:#000C48;font-size:clamp(18px,2.6vw,26px);line-height:1.2;}
+  .mc-sub,.mc-note{color:#475569;font-size:14px;line-height:1.5;margin:0;}
+  .mc-note{margin-top:10px;}
+  .mc-body{padding:14px;display:grid;gap:12px;}
+  .mc-fieldset{border:1px solid rgba(15,23,42,.12);border-radius:14px;padding:14px;}
+  .mc-legend{font-weight:950;color:#211499;padding:0 6px;}
+  .mc-opt{display:flex;gap:10px;align-items:flex-start;padding:10px;margin:8px 0;background:#f1f5f9;border-radius:12px;cursor:pointer;border:1px solid transparent;}
+  .mc-opt:hover{background:#e2e8f0;}
+  .mc-opt input{margin-top:3px;}
+  .mc-opt span{font-weight:650;color:#0f172a;line-height:1.35;}
+  .mc-custom{width:100%;margin-top:8px;padding:10px 12px;border-radius:12px;border:1px solid rgba(15,23,42,.18);font-weight:650;}
+  .mc-build{border:1px solid rgba(15,23,42,.12);border-radius:14px;padding:14px;}
+  .mc-build-title{font-weight:950;color:#211499;margin-bottom:10px;}
+  .mc-sentence{background:rgba(33,20,153,.06);border:1px solid rgba(15,23,42,.12);padding:12px;border-radius:12px;font-weight:850;color:#000C48;line-height:1.45;}
+  #mcFill{text-decoration:underline;text-underline-offset:3px;}
+  .mc-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;}
+  .mc-btn{padding:10px 12px;border-radius:12px;border:1px solid rgba(15,23,42,.18);background:#fff;font-weight:900;cursor:pointer;}
+  .mc-primary{background:#211499;color:#fff;border-color:rgba(33,20,153,.6);}
+  .mc-btn[disabled]{opacity:.55;cursor:not-allowed;}
+  .mc-toast{margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(63,194,194,.12);border:1px solid rgba(63,194,194,.35);color:#000C48;font-weight:750;}
+  .mc-small{margin-top:10px;color:#64748b;font-size:12.5px;line-height:1.45;}
+  .mc-preview{border:1px solid rgba(15,23,42,.12);border-radius:14px;padding:14px;}
+  .mc-preview img{width:100%;height:auto;border-radius:12px;border:1px solid rgba(15,23,42,.12);}
+</style>
+
+<script>
+(function(){
+  const radios = Array.from(document.querySelectorAll('input[name="mc"]'));
+  const custom = document.getElementById("mcCustom");
+  const fill = document.getElementById("mcFill");
+
+  const btnCopy = document.getElementById("mcCopy");
+  const btnPng  = document.getElementById("mcPng");
+  const btnReset= document.getElementById("mcReset");
+
+  const toast = document.getElementById("mcToast");
+  const canvas = document.getElementById("mcCanvas");
+  const previewWrap = document.getElementById("mcPreview");
+  const previewImg = document.getElementById("mcPreviewImg");
+
+  function getChosenBehavior(){
+    const picked = radios.find(r => r.checked);
+    if(!picked) return "";
+    if(picked.value === "__custom__") return (custom.value || "").trim();
+    return (picked.value || "").trim();
+  }
+
+  function setEnabled(on){
+    btnCopy.disabled = !on;
+    btnPng.disabled  = !on;
+  }
+
+  function updateUI(){
+    const chosen = getChosenBehavior();
+    fill.textContent = chosen ? chosen : "...";
+    setEnabled(!!chosen);
+    toast.hidden = true;
+    if(!chosen) previewWrap.hidden = true;
+  }
+
+  function copyStatement(){
+    const chosen = getChosenBehavior();
+    if(!chosen) return;
+    const text = `For the next 7 days, I will increase predictability by ${chosen}.`;
+    navigator.clipboard?.writeText(text).then(()=>{
+      toast.textContent = "Copied. Paste it into your reflection answer.";
+      toast.hidden = false;
+    }).catch(()=>{
+      window.prompt("Copy your statement:", text);
+    });
+  }
+
+  // ---- Helpers ----
+  function roundRect(ctx,x,y,w,h,r){
+    ctx.beginPath();
+    ctx.moveTo(x+r,y);
+    ctx.arcTo(x+w,y,x+w,y+h,r);
+    ctx.arcTo(x+w,y+h,x,y+h,r);
+    ctx.arcTo(x,y+h,x,y,r);
+    ctx.arcTo(x,y,x+w,y,r);
+    ctx.closePath();
+  }
+
+  function wrapTextLines(ctx, text, maxWidth){
+    const words = String(text || "").split(/\s+/).filter(Boolean);
+    const lines = [];
+    let line = "";
+    for (let i=0;i<words.length;i++){
+      const test = line ? line + " " + words[i] : words[i];
+      if (ctx.measureText(test).width > maxWidth && line){
+        lines.push(line);
+        line = words[i];
+      } else {
+        line = test;
+      }
+    }
+    if (line) lines.push(line);
+    return lines;
+  }
+
+  function drawLines(ctx, lines, x, y, lineHeight){
+    lines.forEach((ln, i)=> ctx.fillText(ln, x, y + i*lineHeight));
+  }
+
+  // ---- PNG generator (dynamic boxes, highlighted behavior, blank notes) ----
+  function drawTrackerToCanvas(chosenText){
+    const ctx = canvas.getContext("2d");
+    const W = canvas.width, H = canvas.height;
+
+    // Base
+    ctx.fillStyle = "#FFFFFF";
+    ctx.fillRect(0,0,W,H);
+
+    const pad = 70;
+    const innerX = pad + 40;
+    const innerW = W - (pad*2) - 80;
+
+    // Outer border
+    roundRect(ctx, pad, pad, W - pad*2, H - pad*2, 28);
+    ctx.strokeStyle = "#000C48";
+    ctx.lineWidth = 6;
+    ctx.stroke();
+
+    // Header
+    const headerH = 150;
+    ctx.fillStyle = "rgba(33,20,153,0.08)";
+    roundRect(ctx, pad+10, pad+10, W - (pad+10)*2, headerH, 22);
+    ctx.fill();
+
+    ctx.fillStyle = "#000C48";
+    ctx.font = "900 46px Arial";
+    ctx.fillText("Increase Predictability for 7 Days", innerX, pad + 75);
+
+    ctx.fillStyle = "#334155";
+    ctx.font = "600 24px Arial";
+    ctx.fillText("Choose ONE behavior and repeat it consistently for 7 days.", innerX, pad + 118);
+
+    // Start Y
+    let y = pad + 10 + headerH + 36;
+
+    // Complete this sentence label
+    ctx.fillStyle = "#211499";
+    ctx.font = "900 26px Arial";
+    ctx.fillText("Complete this sentence:", innerX, y);
+    y += 22;
+
+    // Sentence box (dynamic height)
+    const sentence = `“For the next 7 days, I will increase predictability by ${chosenText}.”`;
+    const sentPad = 16;
+    ctx.font = "800 28px Arial";
+    const sentLines = wrapTextLines(ctx, sentence, innerW - sentPad*2);
+    const sentLineH = 38;
+    const sentBoxH = sentPad*2 + sentLines.length * sentLineH;
+
+    ctx.fillStyle = "rgba(33,20,153,0.06)";
+    roundRect(ctx, innerX, y, innerW, sentBoxH, 18);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(15,23,42,0.12)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    // Draw sentence + highlight the chosen behavior line by line (simple emphasis: bold color)
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "800 28px Arial";
+    drawLines(ctx, sentLines, innerX + sentPad, y + sentPad + 30, sentLineH);
+
+    y += sentBoxH + 26;
+
+    // Highlighted chosen behavior block (separate)
+    ctx.fillStyle = "#211499";
+    ctx.font = "900 24px Arial";
+    ctx.fillText("Chosen behavior:", innerX, y);
+    y += 16;
+
+    const behPad = 16;
+    ctx.font = "900 30px Arial";
+    const behLines = wrapTextLines(ctx, chosenText, innerW - behPad*2);
+    const behLineH = 40;
+    const behBoxH = behPad*2 + behLines.length * behLineH;
+
+    ctx.fillStyle = "rgba(63,194,194,0.20)";
+    roundRect(ctx, innerX, y + 10, innerW, behBoxH, 18);
+    ctx.fill();
+    ctx.strokeStyle = "rgba(63,194,194,0.55)";
+    ctx.lineWidth = 3;
+    ctx.stroke();
+
+    ctx.fillStyle = "#000C48";
+    ctx.font = "900 30px Arial";
+    drawLines(ctx, behLines, innerX + behPad, y + 10 + behPad + 30, behLineH);
+
+    y = y + 10 + behBoxH + 26;
+
+    // Research + reminder
+    ctx.fillStyle = "#475569";
+    ctx.font = "600 22px Arial";
+    const research = "Habit research shows automatic behavior forms through repetition over time (Lally et al., 2009).";
+    const rLines = wrapTextLines(ctx, research, innerW);
+    drawLines(ctx, rLines.slice(0,2), innerX, y + 26, 30);
+
+    y += 74;
+
+    ctx.fillStyle = "#000C48";
+    ctx.font = "900 22px Arial";
+    ctx.fillText("This week is about repetition — not perfection.", innerX, y);
+    y += 52;
+
+    // Tracker title
+    ctx.fillStyle = "#211499";
+    ctx.font = "900 26px Arial";
+    ctx.fillText("7-day completion tracker", innerX, y);
+    y += 18;
+
+    // Tracker cards
+    const cols = 7;
+    const gap = 14;
+    const cellW = (innerW - gap*(cols-1)) / cols;
+    const cellH = 170;
+
+    for(let i=0;i<7;i++){
+      const x = innerX + i*(cellW + gap);
+      const cy = y + 18;
+
+      ctx.fillStyle = "#FFFFFF";
+      roundRect(ctx, x, cy, cellW, cellH, 16);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(15,23,42,0.16)";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = "#000C48";
+      ctx.font = "900 20px Arial";
+      ctx.fillText(`Day ${i+1}`, x+14, cy+30);
+
+      // checkbox + labels
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(x+14, cy+46, 22, 22);
+
+      ctx.fillStyle = "#334155";
+      ctx.font = "700 18px Arial";
+      ctx.fillText("Done", x+44, cy+64);
+
+      ctx.font = "600 16px Arial";
+      ctx.fillText("When: ______", x+14, cy+100);
+      ctx.fillText("Notes: ______", x+14, cy+130);
+    }
+
+    y = y + 18 + cellH + 44;
+
+    // Notes title only (blank area, NO BOX)
+    ctx.fillStyle = "#211499";
+    ctx.font = "900 26px Arial";
+    ctx.fillText("Notes", innerX, y);
+
+    // Leave blank space (no border). Optional faint guide lines removed by default.
+
+    // Footer
+    ctx.fillStyle = "#64748b";
+    ctx.font = "500 18px Arial";
+    ctx.fillText("Tip: Keep it simple. Repeat the same behavior daily.", innerX, H - pad - 30);
+  }
+
+  function downloadPng(){
+    const chosen = getChosenBehavior();
+    if(!chosen){
+      toast.textContent = "Please choose a behavior first.";
+      toast.hidden = false;
+      return;
+    }
+
+    drawTrackerToCanvas(chosen);
+
+    const dataUrl = canvas.toDataURL("image/png");
+
+    previewImg.src = dataUrl;
+    previewWrap.hidden = false;
+
+    const a = document.createElement("a");
+    a.href = dataUrl;
+    a.download = "increase-predictability-7-day-tracker.png";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
+    toast.textContent = "Tracker generated. If download didn’t start, use the preview below → long-press to Save/Share/Print.";
+    toast.hidden = false;
+  }
+
+  // events
+  radios.forEach(r=>{
+    r.addEventListener("change", ()=>{
+      if(r.value === "__custom__"){
+        custom.disabled = false;
+        custom.focus();
+      } else {
+        custom.disabled = true;
+        custom.value = "";
+      }
+      updateUI();
+    });
+  });
+
+  custom.addEventListener("input", updateUI);
+
+  btnCopy.addEventListener("click", copyStatement);
+  btnPng.addEventListener("click", downloadPng);
+
+  btnReset.addEventListener("click", ()=>{
+    radios.forEach(r=>r.checked=false);
+    custom.disabled = true;
+    custom.value = "";
+    previewWrap.hidden = true;
+    updateUI();
+  });
+
+  updateUI();
+})();
+</script>
